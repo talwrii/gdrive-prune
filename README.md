@@ -1,6 +1,12 @@
 # gdrive-prune
-
 Delete Google Drive files, but only ones that have a matching copy on disk in every backup you name.
+I use sshfs to backup on other machines
+
+AI-generated and unreviewed.
+
+You don't want to use this. If it goes wrong it will can delete your files. No warranty. 
+And yet... I needed this, nothing similar exists, and I would like to save future MEs time, so I 
+am sharing this. I suggest you carefully review this before use.
 
 ```
 gdrive-prune delete code/old --dry-run               # what would go: nothing is changed
@@ -64,7 +70,7 @@ pip-vm install-policy --show gdrive-prune            # each backup as a read-onl
 pip-vm install-policy gdrive-prune                   # then install it
 pip-vm set gdrive-prune net policy
 
-cp client.json ~/.config/gdrive-prune/oauth-client.json   # a Desktop OAuth client, Drive API enabled
+cp client.json ~/.config/gdrive-prune/oauth-client.json   # a Desktop OAuth client, Drive API enabled (crete in gcloud)
 pip-vm run gdrive-prune -- auth
 
 pip-vm run gdrive-prune -- delete code/old --dry-run

@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gdrive-prune"
+version = "0.1.0"
+description = "Delete Google Drive files only if a copy of each exists on disk in every backup, with the same size and MD5"
+requires-python = ">=3.11"
+dependencies = ["google-auth-oauthlib>=1.2,<2", "requests", "pip-vm-hostserve>=0.1.0"]
+
+[project.scripts]
+gdrive-prune = "gdrive_prune.cli:main"
+
+[tool.setuptools]
+packages = ["gdrive_prune"]
